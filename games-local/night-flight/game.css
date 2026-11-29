@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  --ink: #f8efd9;
+  --muted: #bbc7dc;
+  --gold: #ffce70;
+  --base: #0b111e;
+  --line: #303c53;
+  font-family: Inter, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 20%, #162239 0, var(--base) 64%);
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+}
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+button:disabled { opacity: .4; cursor: default; }
+[hidden] { display: none !important; }
+.shell { width: min(100% - 36px, 570px); padding: 16px 0; align-self: center; }
+.topbar, .hud, .hud-right, .controls, .brand { display: flex; align-items: center; }
+.topbar, .hud, .controls { justify-content: space-between; }
+.topbar { margin-bottom: 12px; }
+.brand { gap: 10px; color: var(--ink); font-weight: 700; letter-spacing: .02em; }
+.brand-mark { color: var(--gold); border-bottom: 1px solid currentColor; font-size: 26px; font-weight: 300; line-height: .95; padding: 0 1px 3px; }
+.icon-button { border-radius: 10px; border: 1px solid var(--line); color: var(--muted); background: #111a2b; min-width: 45px; min-height: 42px; font-size: 19px; }
+.icon-button:not(:disabled):hover, .icon-button[aria-pressed='true'] { color: var(--gold); border-color: #a1824d; }
+.game { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 65px #05070e8c; }
+.hud { position: relative; z-index: 2; min-height: 62px; padding: 7px 17px; background: #121b2c; border-bottom: 1px solid var(--line); }
+.hud span { display: block; color: var(--muted); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+.hud strong { display: block; font-size: 1.44rem; line-height: 1.13; font-variant-numeric: tabular-nums; }
+.hud-right { gap: 18px; text-align: right; }
+.hud-right strong { color: var(--gold); }
+.stage { position: relative; height: min(68dvh, 670px); min-height: 310px; overflow: hidden; background: #151f39; isolation: isolate; touch-action: none; user-select: none; }
+canvas { display: block; width: 100%; height: 100%; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 22px; text-align: center; background: radial-gradient(ellipse at center, #0c1426ca, #1018287b 62%, #0b13242b); }
+.overlay-inner { max-width: 340px; }
+.overline { margin: 0 0 12px; color: var(--gold); font-size: .83rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; }
+h1 { margin: 0; font: 700 clamp(3.3rem, 12vw, 6rem)/.88 Georgia, serif; letter-spacing: -.055em; text-shadow: 0 4px 24px #111320; }
+.message { margin: 18px auto 20px; max-width: 260px; color: #e5ecf9; font-size: 1rem; line-height: 1.4; }
+.launch { min-width: 164px; min-height: 50px; padding: 0 24px; border: 1px solid #ffe097; border-radius: 9px; background: var(--gold); color: #1c1616; font-size: 1rem; font-weight: 750; box-shadow: 0 6px 26px #fdad4360; }
+.launch:hover { background: #ffe0a0; }
+.controls { gap: 12px; padding: 13px 2px 0; color: var(--muted); font-size: .875rem; }
+kbd { display: inline-block; padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); font: inherit; }
+.or { padding: 0 3px; }
+.touch-hint { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (pointer: coarse) {
+  .desktop-hint { display: none; }
+  .touch-hint { display: block; }
+}
+@media (max-width: 540px) {
+  .shell { width: min(100% - 22px, 460px); }
+  .topbar { padding-inline-start: 94px; }
+  .stage { height: min(74dvh, 675px); }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .shell { padding: 7px 0; }
+  .topbar { margin-bottom: 6px; }
+  .hud { min-height: 49px; }
+  .stage { height: 63dvh; min-height: 190px; }
+  h1 { font-size: clamp(2.5rem, 10vh, 3.3rem); }
+  h1 br { display: none; }
+  .overline { margin-bottom: 7px; }
+  .message { margin: 10px auto; }
+  .launch { min-height: 42px; }
+}
