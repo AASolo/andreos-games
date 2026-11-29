@@ -8,7 +8,7 @@ DEST="$ROOT/app/src/main/assets/games"
 OWNER="AASolo"
 GAMES=(doroga-v-okean ButerBashnya-1.0 kimchi-gleba HackQuest-3.0)
 # Игры, которые лежат прямо в этом репозитории (папка games-local)
-LOCAL=(BlockFlip)
+LOCAL=(BlockFlip night-flight)
 HOST="https://appassets.androidplatform.net/assets/games"
 
 TMP="$(mktemp -d)"
